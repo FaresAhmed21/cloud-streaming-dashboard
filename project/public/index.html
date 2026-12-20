@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cloud Streaming Migration - Azure</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <div class="branding">
+          <div class="logo-circle">CS</div>
+          <div class="titles">
+            <h1>Cloud Streaming Migration</h1>
+            <p>Azure App Service · Blob Storage</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <section class="left-panel">
+          <div class="card upload-card">
+            <h2>Upload Video</h2>
+            <p class="hint">
+              Choose a video file (e.g. MP4) to upload to Azure Blob Storage.
+            </p>
+            <form id="upload-form">
+              <label class="file-input-label">
+                <span id="file-label-text">Select video file</span>
+                <input
+                  type="file"
+                  id="video-file"
+                  name="video"
+                  accept="video/*"
+                  required
+                />
+              </label>
+              <button type="submit" id="upload-button">Upload</button>
+            </form>
+            <div class="status" id="upload-status"></div>
+          </div>
+
+          <div class="card library-card">
+            <div class="library-header">
+              <h2>Library</h2>
+              <input
+                type="search"
+                id="search-input"
+                placeholder="Search by file name..."
+              />
+            </div>
+            <ul id="video-list" class="video-list"></ul>
+            <div class="status" id="library-status"></div>
+          </div>
+        </section>
+
+        <section class="right-panel">
+          <div class="card player-card">
+            <h2>Player</h2>
+            <div class="player-wrapper">
+              <video id="video-player" controls preload="metadata">
+                <p>Your browser does not support HTML5 video.</p>
+              </video>
+            </div>
+            <div class="current-video-info" id="current-video-info">
+              <span class="placeholder">Select a video from the library</span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>Deployed on Azure App Service · Storage-backed streaming demo</span>
+      </footer>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
+
